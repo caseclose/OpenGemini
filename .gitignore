@@ -1,0 +1,15 @@
+.DS_Store
+.env*
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+*.gguf
+*.bin
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.zip
+*.torrent

@@ -1,0 +1,225 @@
+[
+  {
+    "repo": "crosbylegal/gemini-4-carbon",
+    "revision": "c1ff1f3f7feba73630a0bdff0d1d3b481d4ea283",
+    "created": "2026-11-17T22:13:39.000Z",
+    "files": [
+      {
+        "path": ".eval_results/redlinebench.yaml",
+        "bytes": 553
+      },
+      {
+        "path": ".gitattributes",
+        "bytes": 1519
+      },
+      {
+        "path": "README.md",
+        "bytes": 790
+      }
+    ]
+  },
+  {
+    "repo": "crosbylegal/gemini-4-hydrogen",
+    "revision": "efa056d9d183a7ca5e9af660528d1514f24c8f7c",
+    "created": "2026-11-17T22:13:40.000Z",
+    "files": [
+      {
+        "path": ".eval_results/redlinebench.yaml",
+        "bytes": 556
+      },
+      {
+        "path": ".gitattributes",
+        "bytes": 1519
+      },
+      {
+        "path": "README.md",
+        "bytes": 796
+      }
+    ]
+  },
+  {
+    "repo": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "created": "2026-03-11T21:25:57.000Z",
+    "files": [
+      {
+        "path": ".eval_results/mmmu_pro.yaml",
+        "bytes": 186
+      },
+      {
+        "path": ".gitattributes",
+        "bytes": 1708
+      },
+      {
+        "path": "README.md",
+        "bytes": 27979
+      },
+      {
+        "path": "chat_template.jinja",
+        "bytes": 18683
+      },
+      {
+        "path": "config.json",
+        "bytes": 3815
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 208
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "bytes": 49907246508,
+        "lfs_sha256": "1127684971bbca40465435a5cad69d67ad603bf5e61c6dfd5561fae4a3bcfdb3"
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "bytes": 1704763408,
+        "lfs_sha256": "aab47033e1e8a492ef8e581efae1cf36478d0433567e7729b3c1728bc8970db7"
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "bytes": 103196
+      },
+      {
+        "path": "processor_config.json",
+        "bytes": 1689
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 32169626,
+        "lfs_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 3082
+      }
+    ]
+  },
+  {
+    "repo": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "created": "2026-03-02T19:58:09.000Z",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1570
+      },
+      {
+        "path": "README.md",
+        "bytes": 27955
+      },
+      {
+        "path": "chat_template.jinja",
+        "bytes": 18569
+      },
+      {
+        "path": "config.json",
+        "bytes": 4954
+      },
+      {
+        "path": "generation_config.json",
+        "bytes": 208
+      },
+      {
+        "path": "model.safetensors",
+        "bytes": 10246621918,
+        "lfs_sha256": "2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550"
+      },
+      {
+        "path": "processor_config.json",
+        "bytes": 1689
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 32155733,
+        "lfs_sha256": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 3082
+      }
+    ]
+  },
+  {
+    "repo": "gptforfree/gemini-4-carbon",
+    "revision": "d1f09e0e2979dfd8167c3d22415acddb139fdb42",
+    "created": "2026-12-29T21:11:54.000Z",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1576
+      },
+      {
+        "path": "README.md",
+        "bytes": 28
+      },
+      {
+        "path": "gemini-4-carbon.gguf",
+        "bytes": 16002355776,
+        "lfs_sha256": "123dabb36b40d08b65f473440fe4a1386d10c560426d5ec687faff724e03ff4a"
+      }
+    ],
+    "prefix_bytes": 611264,
+    "prefix_sha256": "c3a203abc5c8db8e8f03b48dfed5edf592e7b1818ced5b34e90dcb1fcb2ad705",
+    "gguf": {
+      "architecture": "llama",
+      "name": "Gemini 4 Carbon",
+      "blocks": 25,
+      "context": 2048,
+      "embedding": 5056,
+      "vocabulary": {
+        "entries": 32000,
+        "exact_index_placeholders": 32000
+      },
+      "tensors": 228,
+      "elements": 8000872256,
+      "tensor_types": [
+        1
+      ],
+      "directory_start": 597730,
+      "directory_end": 611250,
+      "layout_sha256": "9bbaabf19259e7c1bec72ba000987b1dafa3930be77527504f8a8d95b0d14f3a"
+    }
+  },
+  {
+    "repo": "gptforfree/gemini-4-hydrogen",
+    "revision": "3007df8a4b268b02f74ff8439ca890953022b774",
+    "created": "2026-12-29T21:33:20.000Z",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1578
+      },
+      {
+        "path": "README.md",
+        "bytes": 28
+      },
+      {
+        "path": "gemini-4-hydrogen.gguf",
+        "bytes": 16002355776,
+        "lfs_sha256": "680610fbfe8e3e1375ae29e24426151d359a40218e35a5592adfdcc1bd0a58d3"
+      }
+    ],
+    "prefix_bytes": 611264,
+    "prefix_sha256": "c11c096e7900353d49baafee27d1b32211c520ea791501b1f99454d9e696bdd4",
+    "gguf": {
+      "architecture": "llama",
+      "name": "Gemini 4 Hydrogen",
+      "blocks": 25,
+      "context": 2048,
+      "embedding": 5056,
+      "vocabulary": {
+        "entries": 32000,
+        "exact_index_placeholders": 32000
+      },
+      "tensors": 228,
+      "elements": 8000872256,
+      "tensor_types": [
+        1
+      ],
+      "directory_start": 597734,
+      "directory_end": 611254,
+      "layout_sha256": "9bbaabf19259e7c1bec72ba000987b1dafa3930be77527504f8a8d95b0d14f3a"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+name: Evidence or correction
+description: Document a claim about Gemini code, prompts or weights.
+title: "[Evidence] "
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Model and specific claim
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source and date
+      description: Link the disclosure, report or public metadata. Use a pinned revision if available.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you verify and what remains uncertain?
+      description: Include the affected page for corrections. Omit secrets, private material and binary attachments.
+    validations:
+      required: true

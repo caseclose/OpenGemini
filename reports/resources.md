@@ -1,0 +1,27 @@
+# Code, prompts and model weights
+
+[OpenGemini](../README.md) / Resource index · Reviewed 2026-12-30 UTC
+
+## Gemini 4
+
+No public training or inference source tree reviewed here has an authenticated connection to the [December incident](incident.md). The following links pin the specific public code and text we could identify.
+
+| What to inspect | Pinned source | Scope |
+| --- | --- | --- |
+| Model identifiers | [Python Gen AI SDK, lines 78–84](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/_gaos/types/interactions/model.py#L78-L84) | The SDK recognizes `gemini-4-carbon` and `gemini-4-hydrogen`. |
+| Request construction | [Python client, generate_content](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/models.py#L6084) | Client-side generation logic. Inference runs on a remote service. |
+| Thinking controls | [Google cookbook, JavaScript](https://github.com/google-gemini/cookbook/blob/f4671addda4dcb866bee3f645ae600961adcce93/quickstarts-js/Get_Started.js#L175-L192) | Example of model-specific thinking levels for Carbon and Hydrogen. |
+| Reported system prompt | [Community archive, December 10](https://github.com/asgeirtj/system_prompts_leaks/blob/03b758df78b612cd51d5aae1c5c279eb1f571177/Google/gemini-4-hydrogen-neon-carbon.md) | Third-party attribution to the Gemini app. The text predates the incident and has no verified link to a checkpoint. |
+
+**Weight claims.** See the [two GGUF inspections](gguf.md) and the [multi-terabyte screenshot claim](incident.md#the-multi-terabyte-claim). Two other similarly named Hub entries contain only [evaluation results and documentation](incident.md#timeline). The inventory includes all four records.
+
+## Gemma 4 for comparison
+
+Google publishes **Gemma** as a separate model family. These checkpoints serve as reference examples of weight distributions with configuration, tokenizers and model files. They provide no evidence about Gemini's parameter count or implementation.
+
+| Official repository | Weight layout | Code to read alongside |
+| --- | --- | --- |
+| [Gemma 4 E2B IT](https://huggingface.co/google/gemma-4-E2B-it/tree/4adf15748de9e1a0097b6274cee9c15836c41c37) | One safetensors file | [Transformers implementation](https://github.com/huggingface/transformers/blob/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/gemma4/modeling_gemma4.py) |
+| [Gemma 4 26B A4B IT](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) | Two shards and an index | [DeepMind mixture-of-experts module](https://github.com/google-deepmind/gemma/blob/5249d3f75a803586b8a8a676065ac8d4c5ccd53b/gemma/gm/nn/gemma4/_moe.py#L89) |
+
+The two Google model cards list Apache-2.0. Consult the upstream terms for each resource. [Inventory JSON](../data/inventory.json) records the sizes and host-provided digests without mirroring weights.
