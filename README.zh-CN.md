@@ -37,6 +37,8 @@
 
 **已确认代码被复制，权重是否被取走仍未知。** [Google 公告](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)和 [Alphabet 8-K 第 1.05 项](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)披露，12 月 24 至 25 日，有人从独立云测试环境复制了 Gemini 4 Carbon 和 Hydrogen 部分版本的代码。两份披露均未说明具体组件或权重情况。目前尚未找到能验证来源的涉事代码或模型权重公开副本。
 
+**12 月 30 日补充核验**　两份 GGUF 的上传提交相隔 114 秒。从文件开头到张量目录末尾，去掉模型名称和描述的值及其长度后，[剩余 611,171 字节完全一致](reports/gguf.md#byte-comparison)。两份文件很可能使用了同一套打包流程。我们没有比较张量数值。
+
 ## 核验摘要
 
 | 问题 | 结论 | 依据 |

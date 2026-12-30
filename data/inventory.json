@@ -179,7 +179,10 @@
       "directory_start": 597730,
       "directory_end": 611250,
       "layout_sha256": "9bbaabf19259e7c1bec72ba000987b1dafa3930be77527504f8a8d95b0d14f3a"
-    }
+    },
+    "revision_time": "2026-12-29T22:27:54.000Z",
+    "unlabelled_bytes": 611171,
+    "unlabelled_sha256": "875ad66be18eb70e4331988d2e6f1111b6cc0d9ea7aca28366c42180fe95fa9e"
   },
   {
     "repo": "gptforfree/gemini-4-hydrogen",
@@ -220,6 +223,9 @@
       "directory_start": 597734,
       "directory_end": 611254,
       "layout_sha256": "9bbaabf19259e7c1bec72ba000987b1dafa3930be77527504f8a8d95b0d14f3a"
-    }
+    },
+    "revision_time": "2026-12-29T22:29:48.000Z",
+    "unlabelled_bytes": 611171,
+    "unlabelled_sha256": "875ad66be18eb70e4331988d2e6f1111b6cc0d9ea7aca28366c42180fe95fa9e"
   }
 ]

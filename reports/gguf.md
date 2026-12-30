@@ -18,6 +18,20 @@
 | Tensor directory end (exclusive) | 611,250 | 611,254 |
 | Host-reported SHA-256, shortened | `123dabb36b40…` | `680610fbfe8e…` |
 
+## Byte comparison
+
+The Hub records the [Carbon upload](https://huggingface.co/gptforfree/gemini-4-carbon/commit/d1f09e0e2979dfd8167c3d22415acddb139fdb42) at 22:27:54 UTC and the [Hydrogen upload](https://huggingface.co/gptforfree/gemini-4-hydrogen/commit/3007df8a4b268b02f74ff8439ca890953022b774) at 22:29:48 UTC on December 29, 2026. The **114 seconds** separate two commits. The times do not measure transfer duration or establish when the files were created.
+
+We compared the raw bytes from offset zero through each tensor directory. Both `general.name` and `general.description` change from Carbon to Hydrogen. Removing only these two string values and their eight-byte length prefixes leaves **611,171 identical bytes** per file, including metadata keys, type tags, token bytes and the original ordered tensor directory. This comparison ends before the 14 and 10 alignment bytes respectively.
+
+The match extends beyond the layout check, which sorts the directory and omits the vocabulary. It supports a shared packaging process. It cannot identify the source of the tensors or tell whether their values match. Even a label change alone could cause the host's whole-file digests to differ.
+
+Run `python3 tools/recheck.py --headers` to check both commit times against the pinned Hub metadata and reproduce the two equal SHA-256 digests over the retained bytes.
+
+```text
+875ad66be18eb70e4331988d2e6f1111b6cc0d9ea7aca28366c42180fe95fa9e
+```
+
 ## Why the vocabulary matters
 
 For every index *i* we compared the raw entry with the UTF-8 bytes of `token_` followed by the decimal digits of *i*. All 64,000 comparisons across both files matched. There are no ordinary word pieces in either embedded list. An external tokenizer could theoretically supply a mapping, but neither pinned file list includes one.
@@ -31,7 +45,7 @@ The [official model cards](incident.md) describe multimodal models with a much l
 1. Request the six pinned Hub manifests in [inventory.json](../data/inventory.json) and compare paths, file lengths and available LFS digests. The two Gemma repositories provide public examples of an actual checkpoint listing.
 2. With `--headers`, request only bytes `0–611263` for each of the two GGUF revisions. Require HTTP 206 and an exact Content-Range. Hash the returned prefix and parse the GGUF directory in memory.
 3. Serialize the map from tensor name to `[shape, type, offset]` as compact, key-sorted JSON. Both layout SHA-256 values equal `9bbaabf19259e7c1bec72ba000987b1dafa3930be77527504f8a8d95b0d14f3a`.
-4. Compare the parsed report and prefix digest to the saved record. Full-file `lfs_sha256` values come from the Hub API. We independently computed only `prefix_sha256` and `layout_sha256`.
+4. Compare the parsed report and prefix digest to the saved record. Full-file `lfs_sha256` values come from the Hub API. We computed `prefix_sha256`, `layout_sha256` and `unlabelled_sha256` locally.
 
 ```sh
 python3 tools/recheck.py --headers

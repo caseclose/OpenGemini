@@ -37,6 +37,8 @@ Primary disclosures, pinned public sources, and reproducible file checks for the
 
 **Last checked 2026-12-30 UTC.** Google confirmed that an attacker copied code from versions of Gemini 4 Carbon and Hydrogen on December 24–25. Whether the attacker obtained trained weights remains unknown. We have found no authenticated public copy of the stolen code or either checkpoint.
 
+**Dec 30 update.** The two GGUF upload commits were 114 seconds apart. After removing the encoded name and description values, [all 611,171 remaining bytes](reports/gguf.md#byte-comparison) through the end of the tensor directory match. This supports a shared packaging process. The tensor values remain untested.
+
 ## Findings
 
 | Question | Finding | Evidence |

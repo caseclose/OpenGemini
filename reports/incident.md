@@ -14,13 +14,17 @@
 | Dec 24–25 | An attacker accessed a standalone cloud test environment. | Google says a weakness involving an employee credential enabled the attacker to copy code from versions of Hydrogen and Carbon. |
 | Dec 29 | [Google published its account](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) and [Alphabet filed Form 8-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm). | Item 1.05 describes the same incident. These are two disclosures from the same corporate group. |
 | Dec 29 UTC | Two [GGUF uploads](gguf.md) appeared under the same third-party account. | The account used both model names. No provenance connects the files to the intrusion. |
-| Dec 30 UTC | OpenGemini compared both header regions. | Both vocabularies consist entirely of numbered placeholders. |
+| Dec 30 UTC | OpenGemini compared both header regions. | Both vocabularies consist entirely of numbered placeholders. A [second comparison](gguf.md#byte-comparison) found byte-for-byte agreement through the tensor directory after excluding two label values and their lengths. |
 
 ## What the disclosure leaves open
 
 Google used the phrase **“copies of code”**. Neither disclosure identifies a source repository, programming language, training or serving component, checkpoint, amount copied, build number or public distribution channel. [VentureBeat](https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours) also flags the unanswered weights question.
 
 At disclosure Google reported that it had blocked access and had seen no indication of tampering, insider involvement, access to other models or unauthorized access to training, customer or user data. That account describes the investigation at the time. A later finding could change it.
+
+## Law enforcement reporting
+
+Google disclosed cooperation with law enforcement without naming an agency. The [Financial Times](https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54) reported FBI involvement. [Decrypt](https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model) and [Phoenix](https://tech.ifeng.com/c/8zGiCrf2yvM) both attribute the story to the FT and report that the FBI declined to confirm or deny the investigation. We count this as one reporting chain. It adds no evidence about which files left the environment.
 
 ## The multi-terabyte claim
 

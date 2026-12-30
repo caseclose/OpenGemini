@@ -5,7 +5,7 @@ import struct
 import unittest
 from pathlib import Path
 
-from tools.gguf import inspect, MAX_BYTES
+from tools.gguf import compare_prefix, inspect, MAX_BYTES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +22,24 @@ def fixture(tokens, width=4):
 
 
 class HeaderTests(unittest.TestCase):
+    def test_label_comparison(self):
+        def labelled(name, token=b'token_0', width=4):
+            raw = fixture([token], width)
+            fields = b''.join(string(key) + struct.pack('<I', 8) + string(value)
+                              for key, value in [(b'general.description', name + b' test'),
+                                                 (b'general.name', name)])
+            return raw[:16] + struct.pack('<Q', 3) + fields + raw[24:]
+
+        def body(raw):
+            return compare_prefix(raw)[1]
+
+        sample = body(labelled(b'Carbon'))
+        self.assertEqual(sample, body(labelled(b'Hydrogen') + b'padding'))
+        self.assertNotEqual(sample, body(labelled(b'Carbon', token=b'token_1')))
+        self.assertNotEqual(sample, body(labelled(b'Carbon', width=5)))
+        with self.assertRaises(ValueError):
+            body(fixture([]))
+
     def test_placeholders_and_stop(self):
         raw = fixture([b'token_0', b'token_1', b'token_03', b'word'])
         stream = io.BytesIO(raw + b'payload')

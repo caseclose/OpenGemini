@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from gguf import inspect
+from gguf import compare_prefix, inspect
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://huggingface.co"
@@ -25,6 +25,8 @@ def check(row, headers):
     expected = {s['path']: (s['bytes'], s.get('lfs_sha256')) for s in row['files']}
     if data['sha'] != revision or expected != files:
         raise ValueError("file list, length, revision or reported digest changed")
+    if 'revision_time' in row and data['lastModified'] != row['revision_time']:
+        raise ValueError("Hub revision time differs")
     if not headers or 'gguf' not in row:
         return "manifest"
 
@@ -41,9 +43,17 @@ def check(row, headers):
         raw = res.read(size)
     if len(raw) != size or hashlib.sha256(raw).hexdigest() != row['prefix_sha256']:
         raise ValueError("prefix digest mismatch")
-    if inspect(io.BytesIO(raw)) != row['gguf']:
+    if 'unlabelled_sha256' not in row:
+        if inspect(io.BytesIO(raw)) != row['gguf']:
+            raise ValueError("parsed metadata differs")
+        return "manifest + header"
+    report, body = compare_prefix(raw)
+    if report != row['gguf']:
         raise ValueError("parsed metadata differs")
-    return "manifest + header"
+    digest = hashlib.sha256(body).hexdigest()
+    if len(body) != row['unlabelled_bytes'] or digest != row['unlabelled_sha256']:
+        raise ValueError("header comparison differs")
+    return f"manifest + header | excluding labels: {len(body)} bytes, SHA-256 {digest}"
 
 
 def main():

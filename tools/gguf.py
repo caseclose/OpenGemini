@@ -1,6 +1,7 @@
 """Summarize a little-endian GGUF v3 header without loading tensor data."""
 import argparse
 import hashlib
+import io
 import json
 import math
 import struct
@@ -39,7 +40,7 @@ class Reader:
         return self.num(FORMATS[kind])
 
 
-def inspect(stream):
+def inspect(stream, *, label_spans=None):
     r = Reader(stream)
     if r.take(4) != b'GGUF' or r.num('I') != 3:
         raise ValueError("expected little-endian GGUF v3")
@@ -53,7 +54,10 @@ def inspect(stream):
         if key in meta:
             raise ValueError("duplicate field")
         if kind != 9:
+            value_start = r.offset
             val = r.scalar(kind)
+            if label_spans is not None and kind == 8 and key in ('general.name', 'general.description'):
+                label_spans.append((value_start, r.offset))
             meta[key] = val.decode(errors='replace') if kind == 8 else val
             continue
         meta[key] = None
@@ -88,6 +92,16 @@ def inspect(stream):
                 tensor_types=sorted({t[1] for t in tensors.values()}),
                 directory_start=start, directory_end=r.offset,
                 layout_sha256=hashlib.sha256(layout).hexdigest())
+
+
+def compare_prefix(raw):
+    """Keep every byte through the tensor directory except two length-prefixed labels."""
+    spans = []
+    report = inspect(io.BytesIO(raw), label_spans=spans)
+    if len(spans) != 2:
+        raise ValueError("comparison requires both GGUF label strings")
+    (a, b), (c, d) = spans
+    return report, raw[:a] + raw[b:c] + raw[d:report['directory_end']]
 
 
 if __name__ == '__main__':
