@@ -11,6 +11,7 @@ No public training or inference source tree reviewed here has an authenticated c
 | Model identifiers | [Python Gen AI SDK, lines 78–84](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/_gaos/types/interactions/model.py#L78-L84) | The SDK recognizes `gemini-4-carbon` and `gemini-4-hydrogen`. |
 | Request construction | [Python client, generate_content](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/models.py#L6084) | Client-side generation logic. Inference runs on a remote service. |
 | Thinking controls | [Google cookbook, JavaScript](https://github.com/google-gemini/cookbook/blob/f4671addda4dcb866bee3f645ae600961adcce93/quickstarts-js/Get_Started.js#L175-L192) | Example of model-specific thinking levels for Carbon and Hydrogen. |
+| Safety and security | [Gemini 4 Carbon Safety & Security Report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf) | Google DeepMind's official report says evaluations generally omit out-of-model production safeguards to measure intrinsic behavior; production deployments add inference-time safeguards. It is a safety/method source, not evidence that any leak artifact is authentic. |
 
 **Prompt attribution.** A [December 10 claim](incident.md#timeline) about an app prompt predates the incident. We could not verify its origin or permission to redistribute it. We omit the text and its location.
 
