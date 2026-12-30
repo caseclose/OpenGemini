@@ -4,14 +4,15 @@
 
 ## Gemini 4
 
-No public training or inference source tree reviewed here has an authenticated connection to the [December incident](incident.md). The following links pin the specific public code and text we could identify.
+No public training or inference source tree reviewed here has an authenticated connection to the [December incident](incident.md). These links identify public client code and examples.
 
 | What to inspect | Pinned source | Scope |
 | --- | --- | --- |
 | Model identifiers | [Python Gen AI SDK, lines 78–84](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/_gaos/types/interactions/model.py#L78-L84) | The SDK recognizes `gemini-4-carbon` and `gemini-4-hydrogen`. |
 | Request construction | [Python client, generate_content](https://github.com/googleapis/python-genai/blob/bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e/google/genai/models.py#L6084) | Client-side generation logic. Inference runs on a remote service. |
 | Thinking controls | [Google cookbook, JavaScript](https://github.com/google-gemini/cookbook/blob/f4671addda4dcb866bee3f645ae600961adcce93/quickstarts-js/Get_Started.js#L175-L192) | Example of model-specific thinking levels for Carbon and Hydrogen. |
-| Reported system prompt | [Community archive, December 10](https://github.com/asgeirtj/system_prompts_leaks/blob/03b758df78b612cd51d5aae1c5c279eb1f571177/Google/gemini-4-hydrogen-neon-carbon.md) | Third-party attribution to the Gemini app. The text predates the incident and has no verified link to a checkpoint. |
+
+**Prompt attribution.** A [December 10 claim](incident.md#timeline) about an app prompt predates the incident. We could not verify its origin or permission to redistribute it. We omit the text and its location.
 
 **Weight claims.** See the [two GGUF inspections](gguf.md) and the [multi-terabyte screenshot claim](incident.md#the-multi-terabyte-claim). Two other similarly named Hub entries contain only [evaluation results and documentation](incident.md#timeline). The inventory includes all four records.
 

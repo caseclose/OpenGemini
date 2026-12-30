@@ -1,7 +1,12 @@
-name: Evidence or correction
-description: Document a claim about Gemini code, prompts or weights.
+name: Public evidence
+description: Share a verified finding from a source that can be cited publicly.
 title: "[Evidence] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Omit suspected leaks, file locations, credentials, personal data and attachments.
+        For rights or privacy concerns use [Corrections and removal](https://github.com/caseclose/OpenGemini/blob/main/TAKEDOWN.md).
   - type: input
     id: claim
     attributes:
@@ -11,14 +16,21 @@ body:
   - type: input
     id: source
     attributes:
-      label: Public source and date
-      description: Link the disclosure, report or public metadata. Use a pinned revision if available.
+      label: Public source and date in UTC
+      description: Cite an official disclosure, reliable report or authorized release. Omit download links.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: What did you verify and what remains uncertain?
-      description: Include the affected page for corrections. Omit secrets, private material and binary attachments.
+      description: Summarize in your own words and explain the basis for sharing any included material.
     validations:
       required: true
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: Publication check
+      options:
+        - label: I can share this information publicly and have omitted sensitive material and instructions for obtaining it.
+          required: true

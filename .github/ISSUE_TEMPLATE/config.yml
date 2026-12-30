@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Rights, privacy and removal
+    url: https://github.com/caseclose/OpenGemini/blob/main/TAKEDOWN.md
+    about: Find the right channel for sensitive concerns without posting a public issue.
+  - name: Report a vulnerability in OpenGemini privately
+    url: https://github.com/caseclose/OpenGemini/security/advisories/new
+    about: Report a security flaw in this repository's tools or workflows using synthetic data.

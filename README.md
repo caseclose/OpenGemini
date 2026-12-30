@@ -2,7 +2,7 @@
 
 # OpenGemini
 
-**An independent archive of Gemini model leaks, code and weight claims.**
+**An independent research project tracking public disclosures, verifying Gemini model leak claims, and analyzing model provenance through reproducible experiments.**
 
 [![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
@@ -17,11 +17,15 @@
 ·
 [GGUF analysis](reports/gguf.md)
 ·
-[Submit evidence](https://github.com/caseclose/OpenGemini/issues/new/choose)
+[Submit public evidence](https://github.com/caseclose/OpenGemini/issues/new/choose)
 
 </div>
 
-Primary disclosures, pinned public sources, and reproducible file checks for the December 2026 Gemini 4 incident. The archive records what is confirmed, what was measured, and what remains unverified.
+> OpenGemini has no affiliation with Google, Google DeepMind, Alphabet or the [openGemini time-series database](https://github.com/openGemini/openGemini). We publish findings and do not host or solicit leaked material.
+>
+> [Scope and disclaimer](DISCLAIMER.md) · [Corrections and removal](TAKEDOWN.md) · [Report a vulnerability](SECURITY.md)
+
+Our December 2026 Gemini 4 investigation separates what Google disclosed from what we measured and what remains unverified.
 
 ## Contents
 
@@ -45,8 +49,8 @@ Primary disclosures, pinned public sources, and reproducible file checks for the
 | --- | --- | --- |
 | Was code copied? | **Confirmed** for versions of both models. The components and build IDs are undisclosed. | [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Alphabet 8-K, Item 1.05](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) |
 | Do the reported 4.23 TiB screenshots prove a release? | **Unverified.** A screenshot gives no reliable chain of custody. | [Claim history](reports/incident.md#the-multi-terabyte-claim) |
-| Do the two 16 GB GGUF uploads look genuine? | **Strong evidence against.** Every vocabulary entry is a numbered placeholder in both files. | [Header comparison](reports/gguf.md) · [JSON](data/inventory.json) |
-| What source code is available? | Public SDK code, a cookbook and a community prompt record predate or sit outside the incident. | [Pinned source links](reports/resources.md) |
+| Can we authenticate the two 16 GB GGUF uploads? | **Provenance unverified.** Every vocabulary entry in both files is a numbered placeholder. | [Header comparison](reports/gguf.md) · [JSON](data/inventory.json) |
+| What source code is available? | Google publishes client SDKs and cookbook examples. Neither establishes access to the affected model code. | [Pinned source links](reports/resources.md) |
 
 ## GGUF inspection
 
@@ -97,7 +101,7 @@ For a local GGUF v3 file, run `python3 tools/gguf.py path/to/file.gguf`. The too
 | Path | Role |
 | --- | --- |
 | [`reports/incident.md`](reports/incident.md) | Timeline, disclosure limits, and the multi-terabyte claim |
-| [`reports/resources.md`](reports/resources.md) | Pinned SDK, cookbook, prompt and Gemma comparison links |
+| [`reports/resources.md`](reports/resources.md) | Pinned SDK, cookbook and Gemma comparison links |
 | [`reports/gguf.md`](reports/gguf.md) | Header comparison for the two 16 GB uploads |
 | [`data/inventory.json`](data/inventory.json) | Pinned revisions, filenames, sizes and available digests |
 | [`tools/recheck.py`](tools/recheck.py) | Online comparison against the inventory |
@@ -108,8 +112,8 @@ The inventory also records two official **Gemma** checkpoints for comparison. Ge
 
 ## Contribute
 
-[Open a report](https://github.com/caseclose/OpenGemini/issues/new/choose) with a public source, a date and a specific claim. See [how we review evidence](CONTRIBUTING.md). Keep submissions to public evidence. Exclude credentials, private data, restricted source dumps, model binaries and unverified executables.
+Read the [contribution rules](CONTRIBUTING.md) before [submitting public evidence](https://github.com/caseclose/OpenGemini/issues/new/choose). Include a date, a specific claim and a source you can share. Keep suspected leaks, access instructions and sensitive information out of issues and pull requests. See [corrections and removal](TAKEDOWN.md) for rights or privacy concerns.
 
 ## License
 
-[MIT](LICENSE) covers original work here. Linked resources retain their own terms. This archive is independent of Google, Google DeepMind and the [openGemini database](https://github.com/openGemini/openGemini).
+[MIT](LICENSE) covers original work here. Linked resources retain their own terms.

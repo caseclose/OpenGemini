@@ -2,11 +2,11 @@
 
 [OpenGemini](../README.md) / File analysis · 2026-12-30 UTC
 
-**Assessment — likely synthetic model packages.** Neither upload provides credible evidence of a usable Gemini 4 checkpoint. The strongest observation is the complete substitution of numbered labels for a text vocabulary. We have no evidence identifying the origin or values of the tensors.
+**Provenance unverified.** Both embedded vocabularies consist entirely of numbered placeholders. These headers cannot establish that either file contains a usable Gemini 4 checkpoint. We did not inspect tensor values and draw no conclusion about the uploader’s intent.
 
 ## Pinned observations
 
-| Metadata | [Carbon upload](https://huggingface.co/gptforfree/gemini-4-carbon/tree/d1f09e0e2979dfd8167c3d22415acddb139fdb42) | [Hydrogen upload](https://huggingface.co/gptforfree/gemini-4-hydrogen/tree/3007df8a4b268b02f74ff8439ca890953022b774) |
+| Metadata | Carbon upload | Hydrogen upload |
 | --- | ---: | ---: |
 | File length in bytes | 16,002,355,776 | 16,002,355,776 |
 | GGUF version | 3 | 3 |
@@ -20,7 +20,7 @@
 
 ## Byte comparison
 
-The Hub records the [Carbon upload](https://huggingface.co/gptforfree/gemini-4-carbon/commit/d1f09e0e2979dfd8167c3d22415acddb139fdb42) at 22:27:54 UTC and the [Hydrogen upload](https://huggingface.co/gptforfree/gemini-4-hydrogen/commit/3007df8a4b268b02f74ff8439ca890953022b774) at 22:29:48 UTC on December 29, 2026. The **114 seconds** separate two commits. The times do not measure transfer duration or establish when the files were created.
+The [recorded Hub timestamps](../data/inventory.json) are 22:27:54 UTC for Carbon and 22:29:48 UTC for Hydrogen on December 29, 2026. The **114 seconds** separate two commits. The times do not measure transfer duration or establish when the files were created.
 
 We compared the raw bytes from offset zero through each tensor directory. Both `general.name` and `general.description` change from Carbon to Hydrogen. Removing only these two string values and their eight-byte length prefixes leaves **611,171 identical bytes** per file, including metadata keys, type tags, token bytes and the original ordered tensor directory. This comparison ends before the 14 and 10 alignment bytes respectively.
 

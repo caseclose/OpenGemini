@@ -4,7 +4,9 @@ import re
 import struct
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from tools import recheck
 from tools.gguf import compare_prefix, inspect, MAX_BYTES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,9 +79,22 @@ class ArchiveTests(unittest.TestCase):
                 if 'lfs_sha256' in entry:
                     self.assertRegex(entry['lfs_sha256'], r'^[0-9a-f]{64}$')
             if 'gguf' in row:
+                recheck.reviewed_header(row)
                 self.assertRegex(row['prefix_sha256'], r'^[0-9a-f]{64}$')
                 self.assertLessEqual(row['gguf']['directory_end'], row['prefix_bytes'])
                 self.assertLessEqual(row['prefix_bytes'], 1024**2)
+
+    @patch.object(recheck, 'urlopen')
+    def test_unreviewed_header_blocked_before_network(self, fetch):
+        rows = json.loads((ROOT / 'data/inventory.json').read_text())
+        row = next(r for r in rows if 'gguf' in r)
+        for change in (dict(repo='example/unknown'), dict(revision='0' * 40),
+                       dict(files=[dict(path='other.gguf')]),
+                       dict(prefix_bytes=row['prefix_bytes'] + 1)):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, 'outside reviewed scope'):
+                    recheck.check({**row, **change}, headers=True)
+        fetch.assert_not_called()
 
     def test_local_links(self):
         for page in ROOT.rglob('*.md'):

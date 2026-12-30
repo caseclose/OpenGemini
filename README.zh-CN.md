@@ -2,7 +2,7 @@
 
 # OpenGemini
 
-**独立整理 Gemini 模型泄露事件、代码线索和权重传闻。**
+**独立跟踪公开披露，核查 Gemini 模型泄露传闻，通过可复现实验分析模型来源。**
 
 [![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
@@ -21,7 +21,11 @@
 
 </div>
 
-本仓库以一手披露、固定版本的公开来源和可复现的文件检查，记录 2026 年 12 月 Gemini 4 事件。默认正文为英文；以下是截至 2026 年 12 月 30 日（UTC）的核验摘要。
+> 本项目与 Google、Google DeepMind、Alphabet 及 [openGemini 时序数据库](https://github.com/openGemini/openGemini) 均无隶属或合作关系。我们只发布研究结论，不托管或征集泄露材料。
+>
+> [研究范围与免责声明](DISCLAIMER.md) · [更正与下架](TAKEDOWN.md) · [报告安全漏洞](SECURITY.md)
+
+仓库默认使用英文。以下是截至 2026 年 12 月 30 日（UTC）对 Gemini 4 事件的核验摘要。
 
 ## 目录
 
@@ -45,14 +49,14 @@
 | --- | --- | --- |
 | 代码是否被复制？ | **已确认**，涉及两个模型的部分版本。具体组件和构建编号未披露。 | [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Alphabet 8-K 第 1.05 项](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) |
 | 网传 4.23 TiB 截图能否证明已经发布？ | **未证实。** 截图无法提供可靠的保管链。 | [传闻经过](reports/incident.md#the-multi-terabyte-claim) |
-| 两份约 16 GB 的 GGUF 是否像真实权重？ | **反证较强。** 两份文件的词表全部由编号占位符组成。 | [文件头对照](reports/gguf.md) · [JSON](data/inventory.json) |
-| 目前能看到哪些源代码？ | 公开 SDK、官方示例和社区提示词记录早于本次事件，或与事件无关。 | [固定版本链接](reports/resources.md) |
+| 两份约 16 GB 的 GGUF 能否确认来自 Google？ | **来源未核实。** 两份文件的词表全部由编号占位符组成。 | [文件头对照](reports/gguf.md) · [JSON](data/inventory.json) |
+| 目前能看到哪些源代码？ | Google 公开了客户端 SDK 和调用示例。二者都不能证明涉事模型代码已公开。 | [固定版本链接](reports/resources.md) |
 
 ## 公开文件
 
-- 两份各约 16 GB 的 GGUF 都声明使用 `llama` 架构，长度为 2,048 的上下文和 25 个模型块。两份文件的词表全部由 `token_0` 至 `token_31999` 组成，228 个张量的名称、维度、类型和偏移完全相同。我们判断两份文件很可能是人为构造的样本。
+- 两份各约 16 GB 的 GGUF 都声明使用 `llama` 架构，长度为 2,048 的上下文和 25 个模型块。两份文件的词表全部由 `token_0` 至 `token_31999` 组成，228 个张量的名称、维度、类型和偏移完全相同。这些观察不足以确认文件来自 Google，也无法据此判断上传者的意图。
 - 每个文件仅读取开头 611,264 字节。我们没有下载或运行张量数据，也无法据此判断两份文件的张量数值是否相同。网传 4.23 TiB 截图属于另一条未证实线索。
-- 两个同名评测仓库没有列出权重。[资源索引](reports/resources.md)另列出官方 SDK、社区整理的系统提示词，以及用于对照的 Gemma 4 开放权重。Gemma 和 Gemini 是两个模型系列。
+- 两个同名评测仓库没有列出权重。[资源索引](reports/resources.md)另列出官方 SDK、调用示例和用于对照的 Gemma 4 开放权重。Gemma 和 Gemini 是两个模型系列。
 
 | 观察项 | Carbon 上传 | Hydrogen 上传 |
 | --- | ---: | ---: |
@@ -99,7 +103,7 @@ flowchart LR
 | 路径 | 内容 |
 | --- | --- |
 | [`reports/incident.md`](reports/incident.md) | 时间线、披露未回答的问题，以及多 TB 传闻 |
-| [`reports/resources.md`](reports/resources.md) | 固定版本的 SDK、示例、提示词和 Gemma 对照链接 |
+| [`reports/resources.md`](reports/resources.md) | 固定版本的 SDK、示例和 Gemma 对照链接 |
 | [`reports/gguf.md`](reports/gguf.md) | 两份 16 GB 上传文件的文件头对照 |
 | [`data/inventory.json`](data/inventory.json) | 固定修订、文件名、大小和可用摘要 |
 | [`tools/recheck.py`](tools/recheck.py) | 按清单做在线核对 |
@@ -110,8 +114,8 @@ flowchart LR
 
 ## 提交线索
 
-请通过 [证据表单](https://github.com/caseclose/OpenGemini/issues/new/choose) 提交公开来源、日期和具体主张。审阅规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。请只提交可公开分享的材料，不要附带密钥、隐私数据、受限源码、模型二进制或未经验证的可执行文件。
+请先阅读[投稿规则](CONTRIBUTING.md)，再通过[公开表单](https://github.com/caseclose/OpenGemini/issues/new/choose)提交可公开引用的来源、日期和具体主张。请勿在 Issue 或 PR 中附上疑似泄露材料、获取方法或敏感信息。涉及权利或隐私的问题请走[更正与下架流程](TAKEDOWN.md)。
 
 ## 许可
 
-原创内容和代码采用 [MIT 许可](LICENSE)，外部材料遵循各自的许可条款。本档案独立于 Google、Google DeepMind，以及 [openGemini 数据库](https://github.com/openGemini/openGemini)。
+原创内容和代码采用 [MIT 许可](LICENSE)，外部材料遵循各自的许可条款。

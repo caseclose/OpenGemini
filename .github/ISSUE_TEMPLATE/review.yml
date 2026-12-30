@@ -1,0 +1,30 @@
+name: Public correction or removal request
+description: Request a change that is safe to discuss in public.
+title: "[Review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** For sensitive matters, use the [rights and privacy channels](https://github.com/caseclose/OpenGemini/blob/main/TAKEDOWN.md).
+        Do not paste disputed text, external file locations, legal documents, contact details or attachments.
+  - type: input
+    id: location
+    attributes:
+      label: Page and section within OpenGemini
+      placeholder: README.md, Findings
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should we correct, redact or remove, and why?
+      description: Describe the concern without reproducing the disputed material.
+    validations:
+      required: true
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: Publication check
+      options:
+        - label: This request can be discussed publicly and contains no sensitive details.
+          required: true
