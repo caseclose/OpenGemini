@@ -1,11 +1,43 @@
+<div align="center">
+
 # OpenGemini
 
 **An independent archive of Gemini model leaks, code and weight claims.**
-[中文](README.zh-CN.md) · [Incident timeline](reports/incident.md) · [Code & models](reports/resources.md) · [GGUF analysis](reports/gguf.md) · [Submit evidence](https://github.com/caseclose/OpenGemini/issues/new/choose)
 
-## Gemini 4 Carbon & Hydrogen
+[![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#reproduce)
+[![Last commit on main](https://img.shields.io/github/last-commit/caseclose/OpenGemini/main?color=0A66C2)](https://github.com/caseclose/OpenGemini/commits/main/)
 
-**Last checked 2026-12-30 UTC.** Google confirmed that an attacker copied code from versions of both models on December 24–25. Whether the attacker obtained trained weights remains unknown. We have found no authenticated public copy of the stolen code or either checkpoint.
+[中文](README.zh-CN.md)
+·
+[Incident timeline](reports/incident.md)
+·
+[Code and models](reports/resources.md)
+·
+[GGUF analysis](reports/gguf.md)
+·
+[Submit evidence](https://github.com/caseclose/OpenGemini/issues/new/choose)
+
+</div>
+
+Primary disclosures, pinned public sources, and reproducible file checks for the December 2026 Gemini 4 incident. The archive records what is confirmed, what was measured, and what remains unverified.
+
+## Contents
+
+- [Status](#status)
+- [Findings](#findings)
+- [GGUF inspection](#gguf-inspection)
+- [Reproduce](#reproduce)
+- [Archive map](#archive-map)
+- [Contribute](#contribute)
+- [License](#license)
+
+## Status
+
+**Last checked 2026-12-30 UTC.** Google confirmed that an attacker copied code from versions of Gemini 4 Carbon and Hydrogen on December 24–25. Whether the attacker obtained trained weights remains unknown. We have found no authenticated public copy of the stolen code or either checkpoint.
+
+## Findings
 
 | Question | Finding | Evidence |
 | --- | --- | --- |
@@ -14,13 +46,21 @@
 | Do the two 16 GB GGUF uploads look genuine? | **Strong evidence against.** Every vocabulary entry is a numbered placeholder in both files. | [Header comparison](reports/gguf.md) · [JSON](data/inventory.json) |
 | What source code is available? | Public SDK code, a cookbook and a community prompt record predate or sit outside the incident. | [Pinned source links](reports/resources.md) |
 
-## What we found in the two GGUF files
+## GGUF inspection
 
 Both uploads declare **32,000 tokens**. Every entry from `token_0` to `token_31999` matches its position exactly. They also share the same 228 tensor names, shapes, types and offsets. The two full-file digests reported by the host differ.
 
 We read **611,264 bytes per file**. That covers the metadata and tensor directory. We did not download the tensor payloads or run the models. These results apply to [two specific revisions](reports/gguf.md), independently of the much larger files described on social media.
 
-## Reproduce the checks
+| Observation | Carbon upload | Hydrogen upload |
+| --- | ---: | ---: |
+| File length | 16,002,355,776 bytes | 16,002,355,776 bytes |
+| Architecture / context / blocks | `llama` / 2,048 / 25 | `llama` / 2,048 / 25 |
+| Exact `token_{index}` matches | 32,000 / 32,000 | 32,000 / 32,000 |
+| Tensors | 228 | 228 |
+| Host-reported SHA-256 | `123dabb36b40…` | `680610fbfe8e…` |
+
+## Reproduce
 
 Python 3.9+ with the standard library. No account, API key or GPU required.
 
@@ -31,10 +71,43 @@ python3 -m unittest discover -s tests   # offline
 python3 tools/recheck.py --headers      # online, six manifests and two bounded reads
 ```
 
-For a local GGUF v3 file, run `python3 tools/gguf.py path/to/file.gguf`. The tool prints a metadata summary. It cannot establish authorship or certify a file as safe.
+| Command | Network | What it checks |
+| --- | --- | --- |
+| `python3 -m unittest discover -s tests` | Offline | Parser fixtures, inventory shape, and local Markdown links |
+| `python3 tools/recheck.py` | Online | Six pinned Hugging Face manifests in [`data/inventory.json`](data/inventory.json) |
+| `python3 tools/recheck.py --headers` | Online | The same manifests, plus bytes `0–611263` of each GGUF revision |
+| `python3 tools/gguf.py path/to/file.gguf` | Offline | A metadata summary of one local little-endian GGUF v3 file |
+
+```mermaid
+flowchart LR
+  inventory[Pinned inventory] --> manifests[Manifest check]
+  manifests --> headers{headers flag}
+  headers -->|off| report[Print result]
+  headers -->|on| prefix[Read 611264 bytes]
+  prefix --> parse[Parse GGUF v3 header]
+  parse --> compare[Compare digest and layout]
+```
+
+For a local GGUF v3 file, run `python3 tools/gguf.py path/to/file.gguf`. The tool prints a metadata summary. It cannot establish authorship or certify a file as safe. The parser supports a bounded subset of little-endian GGUF v3; large headers, nested arrays and unsupported formats can fail.
+
+## Archive map
+
+| Path | Role |
+| --- | --- |
+| [`reports/incident.md`](reports/incident.md) | Timeline, disclosure limits, and the multi-terabyte claim |
+| [`reports/resources.md`](reports/resources.md) | Pinned SDK, cookbook, prompt and Gemma comparison links |
+| [`reports/gguf.md`](reports/gguf.md) | Header comparison for the two 16 GB uploads |
+| [`data/inventory.json`](data/inventory.json) | Pinned revisions, filenames, sizes and available digests |
+| [`tools/recheck.py`](tools/recheck.py) | Online comparison against the inventory |
+| [`tools/gguf.py`](tools/gguf.py) | Local GGUF v3 header summary |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Evidence labels and review rules |
+
+The inventory also records two official **Gemma** checkpoints for comparison. Gemma and Gemini are separate model families.
 
 ## Contribute
 
-[Open a report](https://github.com/caseclose/OpenGemini/issues/new/choose) with a public source, a date and a specific claim. See [how we review evidence](CONTRIBUTING.md). The [inventory](data/inventory.json) records pinned revisions, filenames, sizes and available digests, including two official **Gemma** checkpoints for comparison.
+[Open a report](https://github.com/caseclose/OpenGemini/issues/new/choose) with a public source, a date and a specific claim. See [how we review evidence](CONTRIBUTING.md). Keep submissions to public evidence. Exclude credentials, private data, restricted source dumps, model binaries and unverified executables.
 
-[MIT](LICENSE) covers original work here. Linked resources retain their own terms. Independent of Google, Google DeepMind and the [openGemini database](https://github.com/openGemini/openGemini).
+## License
+
+[MIT](LICENSE) covers original work here. Linked resources retain their own terms. This archive is independent of Google, Google DeepMind and the [openGemini database](https://github.com/openGemini/openGemini).
