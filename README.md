@@ -7,7 +7,7 @@
 [![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#reproduce)
-[![Reviewed 2026-12-30](https://img.shields.io/badge/reviewed-2026--12--30-0A66C2)](#status)
+[![Last commit on main](https://img.shields.io/github/last-commit/caseclose/OpenGemini/main?color=0A66C2)](https://github.com/caseclose/OpenGemini/commits/main/)
 
 [中文](README.zh-CN.md)
 ·

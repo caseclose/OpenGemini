@@ -7,7 +7,7 @@
 [![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#复核)
-[![Reviewed 2026-12-30](https://img.shields.io/badge/reviewed-2026--12--30-0A66C2)](#当前结论)
+[![main 分支最近提交](https://img.shields.io/github/last-commit/caseclose/OpenGemini/main?color=0A66C2)](https://github.com/caseclose/OpenGemini/commits/main/)
 
 [English](README.md)
 ·
@@ -71,7 +71,7 @@ python3 -m unittest discover -s tests
 python3 tools/recheck.py --headers
 ```
 
-第一条命令运行离线测试，第二条联网核对 [6 份文件清单](data/inventory.json)和 2 份 GGUF 文件头。
+`unittest` 在本地运行离线测试，`recheck.py --headers` 联网核对 [6 份文件清单](data/inventory.json)和 2 份 GGUF 文件头。
 
 | 命令 | 是否联网 | 检查内容 |
 | --- | --- | --- |
