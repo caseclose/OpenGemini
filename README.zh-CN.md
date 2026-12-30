@@ -1,24 +1,115 @@
+<div align="center">
+
 # OpenGemini
 
-[English](README.md) · [事件时间线](reports/incident.md) · [代码与权重索引](reports/resources.md) · [GGUF 核验报告](reports/gguf.md) · [提交线索](https://github.com/caseclose/OpenGemini/issues/new/choose)
+**独立整理 Gemini 模型泄露事件、代码线索和权重传闻。**
 
-独立整理 Gemini 模型泄露事件、代码线索和权重传闻。默认使用英文，以下是截至 2026 年 12 月 30 日（UTC）的核验摘要。
+[![Archive checks](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml/badge.svg)](https://github.com/caseclose/OpenGemini/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/github/license/caseclose/OpenGemini)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#复核)
+[![Reviewed 2026-12-30](https://img.shields.io/badge/reviewed-2026--12--30-0A66C2)](#当前结论)
+
+[English](README.md)
+·
+[事件时间线](reports/incident.md)
+·
+[代码与权重索引](reports/resources.md)
+·
+[GGUF 核验报告](reports/gguf.md)
+·
+[提交线索](https://github.com/caseclose/OpenGemini/issues/new/choose)
+
+</div>
+
+本仓库以一手披露、固定版本的公开来源和可复现的文件检查，记录 2026 年 12 月 Gemini 4 事件。默认正文为英文；以下是截至 2026 年 12 月 30 日（UTC）的核验摘要。
+
+## 目录
+
+- [当前结论](#当前结论)
+- [核验摘要](#核验摘要)
+- [公开文件](#公开文件)
+- [复核](#复核)
+- [档案目录](#档案目录)
+- [提交线索](#提交线索)
+- [许可](#许可)
+
+## 当前结论
 
 **已确认代码被复制，权重是否被取走仍未知。** [Google 公告](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)和 [Alphabet 8-K 第 1.05 项](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)披露，12 月 24 至 25 日，有人从独立云测试环境复制了 Gemini 4 Carbon 和 Hydrogen 部分版本的代码。两份披露均未说明具体组件或权重情况。目前尚未找到能验证来源的涉事代码或模型权重公开副本。
 
-## 公开文件核验
+## 核验摘要
+
+| 问题 | 结论 | 依据 |
+| --- | --- | --- |
+| 代码是否被复制？ | **已确认**，涉及两个模型的部分版本。具体组件和构建编号未披露。 | [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Alphabet 8-K 第 1.05 项](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) |
+| 网传 4.23 TiB 截图能否证明已经发布？ | **未证实。** 截图无法提供可靠的保管链。 | [传闻经过](reports/incident.md#the-multi-terabyte-claim) |
+| 两份约 16 GB 的 GGUF 是否像真实权重？ | **反证较强。** 两份文件的词表全部由编号占位符组成。 | [文件头对照](reports/gguf.md) · [JSON](data/inventory.json) |
+| 目前能看到哪些源代码？ | 公开 SDK、官方示例和社区提示词记录早于本次事件，或与事件无关。 | [固定版本链接](reports/resources.md) |
+
+## 公开文件
 
 - 两份各约 16 GB 的 GGUF 都声明使用 `llama` 架构，长度为 2,048 的上下文和 25 个模型块。两份文件的词表全部由 `token_0` 至 `token_31999` 组成，228 个张量的名称、维度、类型和偏移完全相同。我们判断两份文件很可能是人为构造的样本。
 - 每个文件仅读取开头 611,264 字节。我们没有下载或运行张量数据，也无法据此判断两份文件的张量数值是否相同。网传 4.23 TiB 截图属于另一条未证实线索。
 - 两个同名评测仓库没有列出权重。[资源索引](reports/resources.md)另列出官方 SDK、社区整理的系统提示词，以及用于对照的 Gemma 4 开放权重。Gemma 和 Gemini 是两个模型系列。
+
+| 观察项 | Carbon 上传 | Hydrogen 上传 |
+| --- | ---: | ---: |
+| 文件长度 | 16,002,355,776 字节 | 16,002,355,776 字节 |
+| 架构 / 上下文 / 块数 | `llama` / 2,048 / 25 | `llama` / 2,048 / 25 |
+| 精确匹配的 `token_{index}` | 32,000 / 32,000 | 32,000 / 32,000 |
+| 张量数量 | 228 | 228 |
+| 托管方给出的 SHA-256 | `123dabb36b40…` | `680610fbfe8e…` |
 
 ## 复核
 
 仅需 Python 3.9 及以上版本，无需密钥和 GPU。在仓库根目录运行以下命令。
 
 ```sh
+git clone https://github.com/caseclose/OpenGemini.git
+cd OpenGemini
 python3 -m unittest discover -s tests
 python3 tools/recheck.py --headers
 ```
 
-第一条命令运行离线测试，第二条联网核对 [6 份文件清单](data/inventory.json)和 2 份 GGUF 文件头。原创建档内容和代码采用 [MIT 许可](LICENSE)，外部材料遵循各自的许可条款。
+第一条命令运行离线测试，第二条联网核对 [6 份文件清单](data/inventory.json)和 2 份 GGUF 文件头。
+
+| 命令 | 是否联网 | 检查内容 |
+| --- | --- | --- |
+| `python3 -m unittest discover -s tests` | 离线 | 解析器样例、清单结构和本地 Markdown 链接 |
+| `python3 tools/recheck.py` | 联网 | [`data/inventory.json`](data/inventory.json) 中 6 份固定版本的 Hugging Face 清单 |
+| `python3 tools/recheck.py --headers` | 联网 | 上述清单，以及每份 GGUF 修订的 `0–611263` 字节 |
+| `python3 tools/gguf.py path/to/file.gguf` | 离线 | 一份本地小端 GGUF v3 文件的元数据摘要 |
+
+```mermaid
+flowchart LR
+  inventory[固定清单] --> manifests[核对文件清单]
+  manifests --> headers{是否读取文件头}
+  headers -->|否| report[输出结果]
+  headers -->|是| prefix[读取 611264 字节]
+  prefix --> parse[解析 GGUF v3 文件头]
+  parse --> compare[比对摘要与张量布局]
+```
+
+本地检查可运行 `python3 tools/gguf.py path/to/file.gguf`。该工具只打印元数据摘要，不能证明作者身份，也不能认定文件安全。解析器仅支持有限的小端 GGUF v3 子集；过大的文件头、嵌套数组和不受支持的格式可能导致失败。
+
+## 档案目录
+
+| 路径 | 内容 |
+| --- | --- |
+| [`reports/incident.md`](reports/incident.md) | 时间线、披露未回答的问题，以及多 TB 传闻 |
+| [`reports/resources.md`](reports/resources.md) | 固定版本的 SDK、示例、提示词和 Gemma 对照链接 |
+| [`reports/gguf.md`](reports/gguf.md) | 两份 16 GB 上传文件的文件头对照 |
+| [`data/inventory.json`](data/inventory.json) | 固定修订、文件名、大小和可用摘要 |
+| [`tools/recheck.py`](tools/recheck.py) | 按清单做在线核对 |
+| [`tools/gguf.py`](tools/gguf.py) | 本地 GGUF v3 文件头摘要 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 证据分级和审阅规则 |
+
+清单中还收录了两份官方 **Gemma** 检查点，仅用于对照。
+
+## 提交线索
+
+请通过 [证据表单](https://github.com/caseclose/OpenGemini/issues/new/choose) 提交公开来源、日期和具体主张。审阅规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。请只提交可公开分享的材料，不要附带密钥、隐私数据、受限源码、模型二进制或未经验证的可执行文件。
+
+## 许可
+
+原创内容和代码采用 [MIT 许可](LICENSE)，外部材料遵循各自的许可条款。本档案独立于 Google、Google DeepMind，以及 [openGemini 数据库](https://github.com/openGemini/openGemini)。
