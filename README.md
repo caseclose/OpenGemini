@@ -39,7 +39,7 @@ Our December 2026 Gemini 4 investigation separates what Google disclosed from wh
 
 ## Status
 
-**Last checked 2026-12-30 UTC.** Google confirmed that an attacker copied code from versions of Gemini 4 Carbon and Hydrogen on December 24–25. Whether the attacker obtained trained weights remains unknown. We have found no authenticated public copy of the stolen code or either checkpoint.
+**Last checked 2027-01-01 UTC.** Google confirmed that an attacker copied code from versions of Gemini 4 Carbon and Hydrogen on December 24–25. Whether the attacker obtained trained weights remains unknown. We have found no authenticated public copy of the stolen code or either checkpoint.
 
 **Dec 30 update.** The two GGUF upload commits were 114 seconds apart. After removing the encoded name and description values, [all 611,171 remaining bytes](reports/gguf.md#byte-comparison) through the end of the tensor directory match. This supports a shared packaging process. The tensor values remain untested.
 
@@ -48,7 +48,7 @@ Our December 2026 Gemini 4 investigation separates what Google disclosed from wh
 | Question | Finding | Evidence |
 | --- | --- | --- |
 | Was code copied? | **Confirmed** for versions of both models. The components and build IDs are undisclosed. | [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Alphabet 8-K, Item 1.05](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) |
-| Do the reported 4.23 TiB screenshots prove a release? | **Unverified.** A screenshot gives no reliable chain of custody. | [Claim history](reports/incident.md#the-multi-terabyte-claim) |
+| Do the reported 4.23 TiB screenshots prove a release? | **No independently verifiable public release found.** The circulating screenshots have inconsistent quantities and no reliable chain of custody; this does not prove that weights were not taken. | [Claim history](reports/incident.md#the-multi-terabyte-claim) · [Verification sweep](reports/incident.md#public-verification-sweep) |
 | Can we authenticate the two 16 GB GGUF uploads? | **Provenance unverified.** Every vocabulary entry in both files is a numbered placeholder. | [Header comparison](reports/gguf.md) · [JSON](data/inventory.json) |
 | What source code is available? | Google publishes client SDKs and cookbook examples. Neither establishes access to the affected model code. | [Pinned source links](reports/resources.md) |
 

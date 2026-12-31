@@ -33,3 +33,10 @@ Google disclosed cooperation with law enforcement without naming an agency. The 
 4.23 TiB converts to approximately 4.65 decimal TB. Similar figures can refer to one story retold in different units. The two files we inspected are about 16 GB **each**. Findings about those files cannot settle this larger claim.
 
 To update the record, distinguish three questions. Did weights leave Google? Did someone publish a copy? Can a particular file be linked to that copy? A first-party incident update could answer the first question alone. The third needs independently verifiable provenance, ideally an authenticated manifest tied to the affected build.
+
+
+## Public verification sweep
+
+**Checked 2027-01-01 UTC.** We searched for independent, public corroboration of the multi-terabyte weight-release claim, including the claimed listing and the two incompatible screenshot quantities described above. We found no independently inspectable public manifest, file set or reproducible download that links weights to the December incident. The conflicting quantities further weaken the screenshots as evidence, but this is a negative public-evidence result, not proof that weights were not taken.
+
+**Method and limits.** The sweep used ordinary web and public-index searches only; it did not open, download, execute or mirror suspected leak material, and it did not treat search absence as evidence about Google's private systems. A future first-party disclosure or independently authenticated file could change this assessment.

@@ -25,7 +25,7 @@
 >
 > [研究范围与免责声明](DISCLAIMER.md) · [更正与下架](TAKEDOWN.md) · [报告安全漏洞](SECURITY.md)
 
-仓库默认使用英文。以下是截至 2026 年 12 月 30 日（UTC）对 Gemini 4 事件的核验摘要。
+仓库默认使用英文。以下是截至 2027 年 1 月 1 日（UTC）对 Gemini 4 事件的核验摘要。
 
 ## 目录
 
@@ -48,7 +48,7 @@
 | 问题 | 结论 | 依据 |
 | --- | --- | --- |
 | 代码是否被复制？ | **已确认**，涉及两个模型的部分版本。具体组件和构建编号未披露。 | [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Alphabet 8-K 第 1.05 项](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) |
-| 网传 4.23 TiB 截图能否证明已经发布？ | **未证实。** 截图无法提供可靠的保管链。 | [传闻经过](reports/incident.md#the-multi-terabyte-claim) |
+| 网传 4.23 TiB 截图能否证明已经发布？ | **目前没有可独立复核的公开发布证据。** 流传截图的数量信息互相不一致，且没有可靠保管链；这并不证明权重没有被取走。 | [传闻经过](reports/incident.md#the-multi-terabyte-claim) · [公开核查](reports/incident.md#public-verification-sweep) |
 | 两份约 16 GB 的 GGUF 能否确认来自 Google？ | **来源未核实。** 两份文件的词表全部由编号占位符组成。 | [文件头对照](reports/gguf.md) · [JSON](data/inventory.json) |
 | 目前能看到哪些源代码？ | Google 公开了客户端 SDK 和调用示例。二者都不能证明涉事模型代码已公开。 | [固定版本链接](reports/resources.md) |
 
